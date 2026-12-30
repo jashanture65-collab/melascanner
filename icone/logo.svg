@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Melascanner</title>
+  <rect width="512" height="512" fill="#f5b93a"/>
+
+  <!-- margine di sicurezza per le icone ritagliate a cerchio -->
+  <g transform="translate(256 256) scale(0.9) translate(-256 -256)">
+  <!-- stampante chiara -->
+  <rect x="96" y="286" width="320" height="120" rx="30" fill="#fffaf0"/>
+  <rect x="96" y="368" width="320" height="38" rx="19" fill="#e9dfc8"/>
+  <rect x="150" y="360" width="212" height="16" rx="8" fill="#4a3f2e"/>
+  <path d="M166 370h180v62a10 10 0 0 1-10 10H176a10 10 0 0 1-10-10z" fill="#ffffff"/>
+  <path d="M194 397h124M194 419h82" stroke="#c9b991" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="382" cy="346" r="12" fill="#3f9d5a"/>
+
+  <!-- micino nero acciambellato -->
+  <g transform="translate(0 -14)">
+  <path d="M112 298c-8-92 68-156 170-156 90 0 148 58 140 128-3 24-20 34-48 34H142c-19 0-29-2-30-6z" fill="#1d1813"/>
+  <!-- orecchie -->
+  <path d="M118 214 108 126q-1-13 11-7l66 46z" fill="#1d1813"/>
+  <path d="m196 160 58-44q11-7 11 6l-5 82z" fill="#1d1813"/>
+  <path d="m128 190-6-44 33 23z" fill="#d98a7a"/>
+  <path d="m214 162 32-24-3 42z" fill="#d98a7a"/>
+  <!-- testa -->
+  <ellipse cx="180" cy="230" rx="84" ry="74" fill="#1d1813" stroke="#4a3f33" stroke-width="5"/>
+  <!-- occhi chiusi, naso, baffi -->
+  <path d="M128 228q21 22 42 0M192 228q21 22 42 0" fill="none" stroke="#ffd77a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M173 255h18l-9 10z" fill="#d98a7a"/>
+  <path d="M130 262l-34 4M132 276l-28 13M232 262l34 4M230 276l28 13" stroke="#f3e6c8" stroke-width="4" stroke-linecap="round"/>
+  <!-- coda che avvolge -->
+  <path d="M398 250c20 52-18 62-72 58-40-3-68-2-92 8" fill="none" stroke="#4a3f33" stroke-width="42" stroke-linecap="round"/>
+  <path d="M398 250c20 52-18 62-72 58-40-3-68-2-92 8" fill="none" stroke="#1d1813" stroke-width="32" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>
