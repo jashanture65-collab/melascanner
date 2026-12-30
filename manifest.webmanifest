@@ -1,0 +1,16 @@
+{
+  "name": "Melascanner",
+  "short_name": "Melascanner",
+  "description": "Scansiona documenti dal telefono. Restano solo sul tuo telefono.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5b93a",
+  "theme_color": "#fbf6ea",
+  "icons": [
+    { "src": "./icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Melascanner</title>
+  <meta name="description" content="Scansiona documenti dal telefono. Restano solo sul tuo telefono.">
+  <meta name="theme-color" content="#fbf6ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181410" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Melascanner">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icone/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="./icone/icona-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="./icone/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Salta al contenuto</a>
+
+  <main id="contenuto" tabindex="-1">
+    <section id="vista-scansioni" class="pagina pagina-scansioni">
+      <header class="testata">
+        <h1 tabindex="-1">Scansioni</h1>
+        <a class="bottone-tondo" href="#impostazioni" aria-label="Impostazioni">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>
+          </svg>
+        </a>
+      </header>
+
+      <div class="ricerca">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="cerca" type="search" placeholder="Cerca per titolo o tag" aria-label="Cerca nelle scansioni" autocomplete="off" enterkeyhint="search">
+      </div>
+
+      <div id="vuoto" class="vuoto" hidden>
+        <img src="./icone/logo.svg" alt="Un micino nero che dorme sopra una stampante" width="208" height="208">
+        <p class="vuoto-titolo">Nessuna scansione, il micio dorme</p>
+        <a class="collegamento" href="./aiuto.html">Come installare l’app sul telefono</a>
+      </div>
+      <p id="nessun-risultato" class="nota centrata" hidden>Nessun documento corrisponde alla ricerca.</p>
+      <ul id="elenco" class="elenco" aria-label="Documenti"></ul>
+
+      <div class="barra-scansiona">
+        <button id="scansiona" class="bottone-scansiona" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/>
+          </svg>
+          <span>Scansiona<small>In arrivo</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="vista-impostazioni" class="pagina" hidden>
+      <header class="testata">
+        <a class="bottone-tondo" href="#" aria-label="Torna alle scansioni">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+        </a>
+        <h1 tabindex="-1">Impostazioni</h1>
+      </header>
+
+      <h2>Nuove scansioni</h2>
+      <div class="gruppo">
+        <label class="riga">
+          <span>Formato PDF</span>
+          <select name="formatoPdf">
+            <option value="a4">A4</option>
+            <option value="letter">Lettera USA</option>
+            <option value="adatta">Come il foglio</option>
+          </select>
+        </label>
+        <label class="riga">
+          <span>Filtro</span>
+          <select name="filtro">
+            <option value="magic">Magic Color</option>
+            <option value="originale">Originale</option>
+            <option value="grigio">Scala di grigi</option>
+            <option value="bn">Bianco e nero</option>
+          </select>
+        </label>
+        <label class="riga">
+          <span>Qualità</span>
+          <select name="qualita">
+            <option value="bassa">Bassa</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+      </div>
+      <p class="nota">Le scelte si salvano da sole. Serviranno quando arriveranno fotocamera e PDF.</p>
+
+      <h2>Spazio sul telefono</h2>
+      <dl class="gruppo">
+        <div class="riga"><dt>Spazio occupato</dt><dd id="spazio">Calcolo…</dd></div>
+        <div class="riga"><dt>Archivio protetto</dt><dd id="persistente">Controllo…</dd></div>
+      </dl>
+      <p id="nota-persistente" class="nota">I documenti restano solo su questo telefono.</p>
+
+      <h2>App</h2>
+      <div class="gruppo">
+        <a class="riga" href="./aiuto.html"><span>Aiuto: installare l’app</span><span aria-hidden="true">›</span></a>
+        <div class="riga"><span>Versione</span><span id="versione" class="valore"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="avviso" class="avviso" role="status" aria-live="polite"></div>
+  <div id="aggiornamento" class="aggiornamento" hidden>
+    <button id="aggiorna" class="bottone" type="button">Nuova versione: aggiorna</button>
+  </div>
+  <noscript><p class="pagina">Melascanner ha bisogno di JavaScript.</p></noscript>
+
+  <script src="./js/versione.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
